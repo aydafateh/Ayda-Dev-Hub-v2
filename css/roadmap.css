@@ -1,0 +1,77 @@
+.roadmap-section{
+
+    margin-top:40px;
+
+}
+
+.roadmap-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+.roadmap-card{
+
+    background:var(--glass);
+
+    border:1px solid var(--glass-border);
+
+    border-radius:22px;
+
+    padding:30px;
+
+    text-align:center;
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+
+}
+
+.roadmap-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:var(--primary);
+
+}
+
+.roadmap-icon{
+
+    font-size:45px;
+
+    margin-bottom:20px;
+
+}
+
+.roadmap-card h3{
+
+    margin-bottom:12px;
+
+}
+
+.roadmap-card p{
+
+    color:var(--text-secondary);
+
+}
+
+.completed{
+
+    border-color:#22c55e;
+
+}
+
+.active{
+
+    border-color:#3B82F6;
+
+    box-shadow:0 0 30px rgba(59,130,246,.35);
+
+}

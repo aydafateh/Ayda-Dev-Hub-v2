@@ -1,0 +1,721 @@
+/* ===========================
+   Recent Projects
+=========================== */
+
+.recent-projects{
+    margin-top:40px;
+}
+
+.recent-projects .section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.recent-projects .section-header div{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.recent-projects .section-header a{
+    text-decoration:none;
+    color:var(--primary);
+    font-weight:600;
+}
+
+/* ===========================
+   Grid
+=========================== */
+
+.projects-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+
+    gap:25px;
+
+}
+
+/* ===========================
+   Card
+=========================== */
+
+.project-card{
+
+    background:var(--glass);
+
+    border:1px solid var(--glass-border);
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+
+    animation:fadeUp .5s ease;
+
+}
+
+.project-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:var(--primary);
+
+}
+
+/* ===========================
+   Image
+=========================== */
+
+.project-card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+}
+
+/* ===========================
+   Content
+=========================== */
+
+.project-content{
+
+    padding:25px;
+
+}
+
+.project-content h3{
+
+    font-size:24px;
+
+    margin-bottom:10px;
+
+}
+
+.project-content p{
+
+    color:var(--text-secondary);
+
+    line-height:1.8;
+
+    margin-bottom:20px;
+
+}
+
+/* ===========================
+   Tags
+=========================== */
+
+.project-tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin-bottom:25px;
+
+}
+
+.project-tags span{
+
+    padding:7px 14px;
+
+    border-radius:50px;
+
+    background:rgba(59,130,246,.15);
+
+    color:var(--primary);
+
+    font-size:13px;
+
+}
+
+/* ===========================
+   Progress
+=========================== */
+
+.project-content .progress-bar{
+
+    width:100%;
+
+    height:12px;
+
+    background:#20293d;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+.project-content .progress-fill{
+
+    height:100%;
+
+    border-radius:30px;
+
+    background:linear-gradient(
+        90deg,
+        #3B82F6,
+        #60A5FA
+    );
+
+    transition:1s;
+
+}
+
+/* ===========================
+   Footer
+=========================== */
+
+.project-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:20px;
+
+}
+
+.project-footer span{
+
+    color:var(--text-secondary);
+
+    font-size:14px;
+
+}
+
+.project-footer div{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.edit-btn{
+
+    background:#2563EB;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.edit-btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-3px);
+
+}
+
+.delete-btn{
+
+    background:#ef4444;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.delete-btn:hover{
+
+    background:#dc2626;
+
+    transform:translateY(-3px);
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:768px){
+
+    .projects-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .project-footer{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        align-items:flex-start;
+
+    }
+
+}
+/* ===========================
+   Modal
+=========================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+}
+
+.modal.active{
+
+    display:flex;
+
+}
+
+.modal-content{
+
+    width:500px;
+
+    max-width:90%;
+
+    background:var(--glass);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid var(--glass-border);
+
+    border-radius:22px;
+
+    padding:35px;
+
+    box-shadow:var(--shadow);
+
+    position:relative;
+
+}
+
+.modal-content h2{
+
+    margin-bottom:25px;
+
+}
+
+.modal-content input,
+.modal-content textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-bottom:18px;
+
+    border-radius:12px;
+
+    border:1px solid var(--glass-border);
+
+    background:rgba(255,255,255,.05);
+
+    color:white;
+
+    font-family:inherit;
+
+}
+
+.modal-content textarea{
+
+    height:120px;
+
+    resize:none;
+
+}
+
+.close-modal{
+
+    position:absolute;
+
+    top:18px;
+
+    left:22px;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+    color:var(--primary);
+
+}
+/* ===========================
+   Toast
+=========================== */
+
+.toast{
+
+    position:fixed;
+
+    bottom:30px;
+
+    left:30px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    background:rgba(20,20,20,.95);
+
+    color:white;
+
+    padding:18px 25px;
+
+    border-radius:16px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+
+    transform:translateY(120px);
+
+    opacity:0;
+
+    transition:.4s;
+
+    z-index:9999;
+
+}
+
+.toast.show{
+
+    transform:translateY(0);
+
+    opacity:1;
+
+}
+
+.toast i{
+
+    color:#22c55e;
+
+    font-size:22px;
+
+}
+
+/* ===========================
+   Category Filter
+=========================== */
+
+.category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 20px 0;
+}
+
+.category-btn {
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.category-btn:hover {
+    border-color: var(--primary);
+    color: var(--text);
+    transform: translateY(-2px);
+}
+
+.category-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 5px 20px rgba(59, 130, 246, 0.3);
+}
+
+/* ===========================
+   Project Category Badge
+=========================== */
+
+.project-category {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.project-category.frontend {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3B82F6;
+}
+
+.project-category.backend {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+}
+
+.project-category.fullstack {
+    background: rgba(139, 92, 246, 0.15);
+    color: #8B5CF6;
+}
+
+.project-category.python {
+    background: rgba(255, 193, 7, 0.15);
+    color: #F59E0B;
+}
+
+.project-category.other {
+    background: rgba(107, 114, 128, 0.15);
+    color: #9CA3AF;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px) {
+    .category-filter {
+        gap: 8px;
+    }
+    
+    .category-btn {
+        font-size: 12px;
+        padding: 6px 14px;
+    }
+}
+
+/* ===========================
+   Favorite Button
+=========================== */
+
+.favorite-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+    transition: var(--transition);
+    padding: 0 5px;
+    color: var(--text-secondary);
+}
+
+.favorite-btn:hover {
+    transform: scale(1.2);
+}
+
+.favorite-btn.active {
+    color: #F59E0B;
+    text-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+}
+
+.favorite-btn.active:hover {
+    animation: starPulse 0.5s ease;
+}
+
+@keyframes starPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* ===========================
+   Project Header (با Favorite)
+=========================== */
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.project-header h3 {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* ===========================
+   Show Favorites Button
+=========================== */
+
+#show-favorites {
+    transition: var(--transition);
+}
+
+#show-favorites.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px) {
+    .project-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .project-header .favorite-btn {
+        align-self: flex-end;
+        margin-top: 5px;
+    }
+}
+/* ===========================
+   Image Upload Preview
+=========================== */
+
+#image-preview {
+    transition: var(--transition);
+}
+
+#image-preview img {
+    border-radius: 12px;
+}
+
+/* ===========================
+   Custom File Input
+=========================== */
+
+#project-image::-webkit-file-upload-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+#project-image::-webkit-file-upload-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+#project-image {
+    color: var(--text-secondary);
+}
+/* ===========================
+   Drag & Drop
+=========================== */
+
+.project-card.dragging {
+    opacity: 0.4;
+    transform: scale(0.95);
+}
+
+.project-card.drag-over {
+    border-color: var(--primary);
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+    transform: translateY(6px);
+}
+
+.project-card.drag-over::before {
+    content: '📥 Drop here';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--primary);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    z-index: 10;
+    font-size: 14px;
+}
+
+.project-card {
+    position: relative;
+    cursor: grab;
+    user-select: none;
+}
+
+.project-card:active {
+    cursor: grabbing;
+}
+
+.drag-handle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--text-secondary);
+    font-size: 16px;
+    opacity: 0.4;
+    cursor: grab;
+    transition: var(--transition);
+}
+
+.project-card:hover .drag-handle {
+    opacity: 1;
+}
+
+/* ===========================
+   Drag Drop Info
+=========================== */
+
+.drag-info {
+    text-align: center;
+    padding: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    background: var(--glass);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px dashed var(--glass-border);
+}
+
+.drag-info i {
+    margin-left: 8px;
+}

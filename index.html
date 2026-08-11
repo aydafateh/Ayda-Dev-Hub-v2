@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aida's Dev Hub</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body class="dark-theme">
+    <div class="container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <span>A</span>
+                Dev Hub
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+                    <li><a href="#"><i class="fa-solid fa-user"></i> Profile</a></li>
+                    <li><a href="#"><i class="fa-solid fa-bullseye"></i> Goals</a></li>
+                    <li><a href="#"><i class="fa-solid fa-road"></i> Roadmap</a></li>
+                    <li><a href="#"><i class="fa-solid fa-calendar-days"></i> Planner</a></li>
+                    <li><a href="#"><i class="fa-solid fa-book"></i> Notes</a></li>
+                    <li><a href="#"><i class="fa-solid fa-code"></i> Projects</a></li>
+                    <li><a href="#"><i class="fa-solid fa-bug"></i> Bugs</a></li>
+                    <li><a href="#"><i class="fa-solid fa-trophy"></i> Achievements</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chart-line"></i> Statistics</a></li>
+                    <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Version 2.0</p>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search notes, projects...">
+                </div>
+
+                <div class="top-icons">
+                    <i class="fa-regular fa-bell"></i>
+                    <i class="fa-regular fa-moon" id="theme-toggle"></i>
+                    <div class="profile-image">AF</div>
+                </div>
+            </header>
+
+            <div class="page-title">
+                <h4>Dashboard</h4>
+                <span>Home / Dashboard</span>
+            </div>
+
+            <!-- ================= Hero ================= -->
+            <section id="dashboard" class="hero">
+                <div class="hero-text">
+                    <h1>Welcome Back <br>Aida 👋</h1>
+                    <p>Building my path to becoming a Backend Developer 🚀</p>
+                    <div class="hero-buttons">
+                        <button type="button" class="primary-btn" id="start-learning">🚀 Start Learning</button>
+                        <button type="button" class="secondary-btn" id="view-roadmap">View Roadmap</button>
+                    </div>
+                </div>
+                <div class="avatar">
+                    <img src="https://i.pravatar.cc/200" alt="Profile">
+                </div>
+            </section>
+
+            <!-- ================= Stats ================= -->
+            <section id="stats" class="cards">
+                <div class="card">
+                    <h2>📚 Today's Study</h2>
+                    <h1 id="today-study">0</h1>
+                </div>
+                <div class="card">
+                    <h2>🔥 Current Streak</h2>
+                    <p class="card-value" id="current-streak">0</p>
+                </div>
+                <div class="card">
+                    <h2>💻 Active Projects</h2>
+                    <p class="card-value" id="active-projects">0</p>
+                </div>
+                <div class="card">
+                    <h2>🎯 Roadmap Progress</h2>
+                    <p class="card-value" id="roadmap-progress">5%</p>
+                </div>
+            </section>
+
+            <!-- ================= Quick Actions ================= -->
+            <section id="goals" class="quick-actions">
+                <div class="action">
+                    <i class="fa-solid fa-book"></i>
+                    <h3>Study</h3>
+                </div>
+                <div class="action">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Projects</h3>
+                </div>
+                <div class="action">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <h3>Planner</h3>
+                </div>
+                <div class="action">
+                    <i class="fa-solid fa-trophy"></i>
+                    <h3>Achievements</h3>
+                </div>
+            </section>
+
+            <!-- ================= Learning Progress ================= -->
+            <section id="learning-progress" class="progress">
+                <h2>Learning Progress</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span id="progress-text">0%</span>
+            </section>
+
+            <!-- ================= Profile ================= -->
+            <section class="profile-section">
+                <div class="section-header">
+                    <h2>👩‍💻 About Me</h2>
+                    <span>Developer Profile</span>
+                </div>
+                <div class="profile-card">
+                    <img src="https://i.pravatar.cc/250?img=5" alt="Aida">
+                    <div class="profile-info">
+                        <h2>Aida Fateh</h2>
+                        <h4>Python Backend Developer (Learning)</h4>
+                        <p>
+                            Passionate Computer Engineering student.
+                            Currently learning Git, GitHub, Python Backend,
+                            Linux and Web Development.
+                        </p>
+                        <div class="profile-skills">
+                            <span>Python</span>
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>Git</span>
+                            <span>GitHub</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Roadmap ================= -->
+            <section id="roadmap" class="roadmap-section">
+                <div class="section-header">
+                    <h2>🛣 Learning Roadmap</h2>
+                    <span>My Journey</span>
+                </div>
+                <div class="roadmap-grid">
+                    <div class="roadmap-card completed">
+                        <div class="roadmap-icon">✅</div>
+                        <h3>Python Basics</h3>
+                        <p>Completed</p>
+                    </div>
+                    <div class="roadmap-card active">
+                        <div class="roadmap-icon">🚀</div>
+                        <h3>Git & GitHub</h3>
+                        <p>In Progress</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <div class="roadmap-icon">📘</div>
+                        <h3>Python Intermediate</h3>
+                        <p>Next Step</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <div class="roadmap-icon">⚙️</div>
+                        <h3>Linux</h3>
+                        <p>Planned</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <div class="roadmap-icon">🛢</div>
+                        <h3>SQL</h3>
+                        <p>Planned</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <div class="roadmap-icon">🌐</div>
+                        <h3>Django</h3>
+                        <p>Future</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Weekly Planner ================= -->
+            <section id="planner" class="weekly-planner">
+                <div class="section-header">
+                    <h2>📅 Weekly Planner</h2>
+                    <span>This Week</span>
+                </div>
+                <div class="planner-grid">
+                    <div class="day-card">
+                        <h3>Saturday</h3>
+                        <ul>
+                            <li>Git Practice</li>
+                            <li>Read Pro Git</li>
+                        </ul>
+                    </div>
+                    <div class="day-card">
+                        <h3>Sunday</h3>
+                        <ul>
+                            <li>HTML Dashboard</li>
+                            <li>CSS Styling</li>
+                        </ul>
+                    </div>
+                    <div class="day-card">
+                        <h3>Monday</h3>
+                        <ul>
+                            <li>Python Review</li>
+                        </ul>
+                    </div>
+                    <div class="day-card">
+                        <h3>Tuesday</h3>
+                        <ul>
+                            <li>GitHub Project</li>
+                        </ul>
+                    </div>
+                    <div class="day-card">
+                        <h3>Wednesday</h3>
+                        <ul>
+                            <li>Linux Basics</li>
+                        </ul>
+                    </div>
+                    <div class="day-card">
+                        <h3>Thursday</h3>
+                        <ul>
+                            <li>Portfolio</li>
+                        </ul>
+                    </div>
+                    <div class="day-card">
+                        <h3>Friday</h3>
+                        <ul>
+                            <li>Review Week</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Notes ================= -->
+            <section id="notes" class="notes-section">
+                <div class="section-header">
+                    <h2>📝 My Notes</h2>
+                    <button id="add-note" class="primary-btn">+ Add Note</button>
+                </div>
+                <div id="notes-container" class="notes-grid"></div>
+            </section>
+
+            <!-- ================= Today's Plan ================= -->
+            <section id="today-plan" class="today-plan">
+                <div class="section-header">
+                    <h2>📅 Today's Plan</h2>
+                    <span id="today-date"></span>
+                </div>
+                <div class="task completed">
+                    <input type="checkbox" checked>
+                    <div>
+                        <h4>Review Git Commands</h4>
+                        <p>30 Minutes</p>
+                    </div>
+                </div>
+                <div class="task">
+                    <input type="checkbox">
+                    <div>
+                        <h4>Continue HTML & CSS Dashboard</h4>
+                        <p>2 Hours</p>
+                    </div>
+                </div>
+                <div class="task">
+                    <input type="checkbox">
+                    <div>
+                        <h4>Read Pro Git Book</h4>
+                        <p>20 Pages</p>
+                    </div>
+                </div>
+                <div class="task">
+                    <input type="checkbox">
+                    <div>
+                        <h4>Push Project to GitHub</h4>
+                        <p>1 Commit</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Current Goal ================= -->
+            <section class="current-goal">
+                <div class="section-header">
+                    <h2>🎯 Current Goal</h2>
+                    <span>August Goal</span>
+                </div>
+                <div class="goal-card">
+                    <h3>Master Git & GitHub</h3>
+                    <p>Complete Git & GitHub course, build projects and push everything to GitHub.</p>
+                    <div class="goal-progress">
+                        <div class="goal-fill" id="goal-fill"></div>
+                    </div>
+                    <div class="goal-footer">
+                        <span>Progress</span>
+                        <strong id="goal-percent">0%</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Projects ================= -->
+            <section id="recent-projects" class="recent-projects">
+                <div class="section-header">
+                    <h2>💻 Recent Projects</h2>
+                    <div>
+                        <button id="show-favorites" class="secondary-btn" style="padding: 8px 16px; font-size: 13px; margin-left: 10px;">
+                            ⭐ Favorites
+                        </button>
+                        <a href="#">View All</a>
+                    </div>
+                </div>
+
+                <div class="category-filter">
+                    <button class="category-btn active" data-category="all">📂 All</button>
+                    <button class="category-btn" data-category="frontend">🎨 Frontend</button>
+                    <button class="category-btn" data-category="backend">⚙️ Backend</button>
+                    <button class="category-btn" data-category="fullstack">🌐 Fullstack</button>
+                    <button class="category-btn" data-category="python">🐍 Python</button>
+                    <button class="category-btn" data-category="other">📦 Other</button>
+                </div>
+
+                <div class="project-actions">
+                    <button type="button" id="add-project" class="primary-btn">+ Add Project</button>
+                </div>
+
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Projects will be rendered here -->
+                </div>
+            </section>
+
+            <!-- ================= Bug Tracker ================= -->
+            <section id="bugs" class="bug-section">
+                <div class="section-header">
+                    <h2>🐞 Bug Tracker</h2>
+                    <div>
+                        <button id="add-bug" class="primary-btn" style="padding: 10px 20px; font-size: 14px;">
+                            + Add Bug
+                        </button>
+                        <select id="bug-filter" style="
+                            background: var(--glass);
+                            border: 1px solid var(--glass-border);
+                            border-radius: 12px;
+                            padding: 10px 16px;
+                            color: var(--text);
+                            font-family: inherit;
+                            cursor: pointer;
+                            margin-right: 10px;
+                        ">
+                            <option value="all">All Bugs</option>
+                            <option value="open">🐛 Open</option>
+                            <option value="in-progress">🔄 In Progress</option>
+                            <option value="fixed">✅ Fixed</option>
+                            <option value="closed">🔒 Closed</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="bugs-container" class="bugs-grid">
+                    <!-- Bugs will be rendered here -->
+                </div>
+            </section>
+
+            <!-- ================= Achievements ================= -->
+            <section id="achievements" class="achievements-section">
+                <div class="section-header">
+                    <h2>🏆 Achievements</h2>
+                    <span id="achievement-count">0 / 10 Unlocked</span>
+                </div>
+                <div id="achievements-container" class="achievements-grid">
+                    <!-- Achievements will be rendered here -->
+                </div>
+            </section>
+
+            <!-- ================= Analytics ================= -->
+            <section id="analytics" class="analytics">
+                <div class="section-header">
+                    <h2>📊 Study Analytics</h2>
+                    <span>This Week</span>
+                </div>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <i class="fa-solid fa-clock"></i>
+                        <h3>12h</h3>
+                        <p>Total Study Time</p>
+                    </div>
+                    <div class="analytics-card">
+                        <i class="fa-solid fa-fire"></i>
+                        <h3>7 Days</h3>
+                        <p>Current Streak</p>
+                    </div>
+                    <div class="analytics-card">
+                        <i class="fa-solid fa-book"></i>
+                        <h3>18</h3>
+                        <p>Study Sessions</p>
+                    </div>
+                    <div class="analytics-card">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>6</h3>
+                        <p>Projects</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Activity Chart ================= -->
+            <section class="activity-chart">
+                <div class="section-header">
+                    <h2>📈 Weekly Activity</h2>
+                    <span>Last 7 Days</span>
+                </div>
+                <div class="bars">
+                    <div class="bar" style="height:60%"><span>Sat</span></div>
+                    <div class="bar" style="height:90%"><span>Sun</span></div>
+                    <div class="bar" style="height:40%"><span>Mon</span></div>
+                    <div class="bar" style="height:80%"><span>Tue</span></div>
+                    <div class="bar" style="height:55%"><span>Wed</span></div>
+                    <div class="bar" style="height:95%"><span>Thu</span></div>
+                    <div class="bar" style="height:70%"><span>Fri</span></div>
+                </div>
+            </section>
+
+            <!-- ================= Study Streak ================= -->
+            <section id="study-streak" class="study-streak">
+                <div class="section-header">
+                    <h2>🔥 Study Streak</h2>
+                    <span>Keep Going!</span>
+                </div>
+                <div class="streak-card">
+                    <div class="streak-number">
+                        <p class="streak-value">7</p>
+                        <p>Days</p>
+                    </div>
+                    <div class="streak-info">
+                        <h3>Awesome Job!</h3>
+                        <p>You've studied for 7 consecutive days. Keep your streak alive today!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= Quote ================= -->
+            <section id="quote" class="quote">
+                <i class="fa-solid fa-quote-left"></i>
+                <p>Small progress every day adds up to big results.</p>
+                <span>- Unknown</span>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- ================= Add Project Modal ================= -->
+    <div class="modal" id="project-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h2 id="modal-title">Add New Project</h2>
+            
+            <input type="text" id="project-title" placeholder="Project Title *">
+            
+            <textarea id="project-description" placeholder="Project Description"></textarea>
+            
+            <input type="text" id="project-tags" placeholder="HTML,CSS,JavaScript">
+            
+            <select id="project-category" style="
+                width: 100%;
+                padding: 14px;
+                margin-bottom: 18px;
+                border-radius: 12px;
+                border: 1px solid var(--glass-border);
+                background: rgba(255,255,255,.05);
+                color: var(--text);
+                font-family: inherit;
+            ">
+                <option value="frontend">🎨 Frontend</option>
+                <option value="backend">⚙️ Backend</option>
+                <option value="fullstack">🌐 Fullstack</option>
+                <option value="python">🐍 Python</option>
+                <option value="other">📦 Other</option>
+            </select>
+            
+            <input type="number" id="project-progress" placeholder="Progress (0-100)" min="0" max="100">
+            
+            <div style="margin-bottom: 18px;">
+                <label style="display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px;">
+                    🖼️ Project Image
+                </label>
+                <input type="file" id="project-image" accept="image/*" style="
+                    width: 100%;
+                    padding: 12px;
+                    border-radius: 12px;
+                    border: 1px solid var(--glass-border);
+                    background: rgba(255,255,255,.05);
+                    color: var(--text);
+                    font-family: inherit;
+                    cursor: pointer;
+                ">
+                <div id="image-preview" style="
+                    margin-top: 10px;
+                    display: none;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    border: 2px solid var(--primary);
+                ">
+                    <img id="image-preview-img" src="" alt="Preview" style="width: 100%; height: 150px; object-fit: cover;">
+                </div>
+            </div>
+            
+            <button id="save-project-btn" class="primary-btn" style="width: 100%;">
+                Save Project
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= Bug Modal ================= -->
+    <div class="modal" id="bug-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-bug-modal">&times;</span>
+            <h2 id="bug-modal-title">🐞 Add New Bug</h2>
+            
+            <input type="text" id="bug-title" placeholder="Bug Title *">
+            
+            <textarea id="bug-description" placeholder="Bug Description *" rows="3"></textarea>
+            
+            <select id="bug-priority" style="
+                width: 100%;
+                padding: 14px;
+                margin-bottom: 18px;
+                border-radius: 12px;
+                border: 1px solid var(--glass-border);
+                background: rgba(255,255,255,.05);
+                color: var(--text);
+                font-family: inherit;
+            ">
+                <option value="high">🔴 High Priority</option>
+                <option value="medium" selected>🟡 Medium Priority</option>
+                <option value="low">🟢 Low Priority</option>
+            </select>
+            
+            <select id="bug-status" style="
+                width: 100%;
+                padding: 14px;
+                margin-bottom: 18px;
+                border-radius: 12px;
+                border: 1px solid var(--glass-border);
+                background: rgba(255,255,255,.05);
+                color: var(--text);
+                font-family: inherit;
+            ">
+                <option value="open">🐛 Open</option>
+                <option value="in-progress">🔄 In Progress</option>
+                <option value="fixed">✅ Fixed</option>
+                <option value="closed">🔒 Closed</option>
+            </select>
+            
+            <button id="save-bug-btn" class="primary-btn" style="width: 100%;">
+                Save Bug
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= Toast ================= -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Success</span>
+    </div>
+
+    <script src="js/projects.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

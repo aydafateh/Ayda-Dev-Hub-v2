@@ -1,0 +1,87 @@
+.current-goal{
+
+    margin-top:40px;
+
+}
+
+.goal-card{
+
+    background:var(--glass);
+
+    border:1px solid var(--glass-border);
+    transition:var(--transition);
+    border-radius:22px;
+
+    padding:30px;
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:var(--shadow);
+
+}
+.goal-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 30px rgba(59,130,246,.25);
+
+}
+.goal-card h3{
+
+    font-size:26px;
+
+    margin-bottom:15px;
+
+}
+
+.goal-card p{
+
+    color:var(--text-secondary);
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+
+}
+
+.goal-progress{
+
+    width:100%;
+
+    height:15px;
+
+    background:#1f2937;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+.goal-fill{
+
+    width:35%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        #3B82F6,
+        #60A5FA
+    );
+
+    border-radius:50px;
+
+}
+
+.goal-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+    margin-top:15px;
+
+}
