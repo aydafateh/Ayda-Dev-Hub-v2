@@ -16,7 +16,7 @@ to organize projects, track bugs, keep notes, and monitor learning progress.
 
 <br>
 
-[Live Demo](#) · [Features](#-features) · [Quick Start](#-quick-start) · [API](#-api-reference) · [Architecture](docs/ARCHITECTURE.md)
+[Live Demo](#) · [Features](#-features) · [Screenshots](#-screenshots) · [Quick Start](#-quick-start) · [API](#-api-reference)
 
 </div>
 
@@ -28,6 +28,26 @@ to organize projects, track bugs, keep notes, and monitor learning progress.
 It helps you keep projects organized, track bugs and notes, log study sessions, and stay motivated with achievement tracking — all in one clean interface that runs entirely on your local machine.
 
 > Projects are stored in **SQLite**. Notes, bug reports, study sessions, theme preference, and achievements live in the browser (`localStorage`) and are not synced across devices.
+
+---
+
+## Screenshots
+
+<div align="center">
+
+### Dashboard Overview
+
+<img src="docs/images/dashboard.png" alt="Ayda Dev Hub Dashboard" width="800"/>
+
+### Projects Management
+
+<img src="docs/images/projects.png" alt="Projects Section" width="800"/>
+
+### Achievements & Notes
+
+<img src="docs/images/achievements.png" alt="Achievements and Notes" width="800"/>
+
+</div>
 
 ---
 
@@ -109,10 +129,11 @@ Ayda-Dev-Hub-v2/
 │   │   ├── projects.js
 │   │   └── script.js
 │   └── index.html
+├── docs/
+│   ├── images/               # Screenshots & assets
+│   └── ARCHITECTURE.md
 ├── tests/
 │   └── test_projects_api.py
-├── docs/
-│   └── ARCHITECTURE.md
 ├── .github/workflows/ci.yml
 ├── requirements.txt
 ├── requirements-dev.txt
