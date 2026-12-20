@@ -1,44 +1,109 @@
-# Aida Dev Hub
+<div align="center">
 
-A personal full-stack dashboard for organizing development projects, tracking bugs, keeping notes, and viewing learning achievements.
+# Ayda Dev Hub
 
-## Tech stack
+**A clean, modern personal dashboard for developers**  
+to organize projects, track bugs, keep notes, and monitor learning progress.
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
-- **Backend:** Python 3.10+ and Flask
-- **Database:** SQLite
-- **API:** JSON REST API (`/api/v1`)
+<br>
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.x-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-3-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+
+<br>
+
+[Live Demo](#) · [Features](#-features) · [Quick Start](#-quick-start) · [API](#-api-reference) · [Architecture](docs/ARCHITECTURE.md)
+
+</div>
+
+---
+
+## Overview
+
+**Ayda Dev Hub** is a lightweight full-stack personal dashboard designed for individual developers.  
+It helps you keep projects organized, track bugs and notes, log study sessions, and stay motivated with achievement tracking — all in one clean interface that runs entirely on your local machine.
+
+> Projects are stored in **SQLite**. Notes, bug reports, study sessions, theme preference, and achievements live in the browser (`localStorage`) and are not synced across devices.
+
+---
 
 ## Features
 
-- Create, view, update, delete, search, filter, and favorite projects
-- Track project category, tags, status, and completion progress
-- Keep browser-local notes and bug reports
-- Move bug reports through Open, In Progress, Fixed, and Closed states
-- Track achievements based on project, note, bug, and study activity
-- Record study sessions and calculate the current consecutive-day streak
-- Calculate roadmap progress from completed roadmap items
-- Persist theme preference in the browser
-- Responsive dashboard layout with keyboard shortcuts
+<table>
+<tr>
+<td width="50%">
 
-> Projects are stored in SQLite. Notes, bug reports, study-session counts, theme preference, and achievement progress are stored in the current browser using `localStorage`; they are not synchronized between devices.
+### Project Management
+- Create, edit, delete, search & filter projects
+- Categories, tags, status & progress tracking
+- Favorite projects for quick access
 
-## Project structure
+</td>
+<td width="50%">
+
+### Bug & Note Tracking
+- Local notes with quick capture
+- Bug reports with status workflow  
+  (`Open` → `In Progress` → `Fixed` → `Closed`)
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### Learning & Motivation
+- Study session logging
+- Consecutive-day streak calculation
+- Achievement system based on activity
+- Roadmap progress tracking
+
+</td>
+<td width="50%">
+
+### Experience
+- Light / Dark theme (persisted)
+- Fully responsive layout
+- Keyboard shortcuts for power users
+- Clean, modern UI with smooth interactions
+
+</td>
+</tr>
+</table>
+
+---
+
+## Tech Stack
+
+| Layer        | Technology                          |
+|--------------|-------------------------------------|
+| **Frontend** | HTML5 · CSS3 · Vanilla JavaScript   |
+| **Backend**  | Python 3.10+ · Flask 3.x            |
+| **Database** | SQLite                              |
+| **API**      | RESTful JSON (`/api/v1`)            |
+| **Testing**  | pytest + GitHub Actions CI          |
+
+---
+
+## Project Structure
 
 ```text
-aida-dev-hub/
+Ayda-Dev-Hub-v2/
 ├── backend/
-│   ├── routes/
+│   ├── routes/               # API endpoints
 │   │   └── projects.py
-│   ├── repositories/
+│   ├── repositories/         # Data access layer
 │   │   └── project_repository.py
-│   ├── __init__.py
-│   ├── app.py
-│   └── database.py
+│   ├── app.py                # Application entry point
+│   ├── database.py           # SQLite connection & migrations
+│   └── __init__.py
 ├── frontend/
 │   ├── css/
-│   │   ├── components.css
 │   │   ├── style.css
+│   │   ├── components.css
 │   │   └── wellpath-theme.css
 │   ├── js/
 │   │   ├── projects.js
@@ -46,81 +111,87 @@ aida-dev-hub/
 │   └── index.html
 ├── tests/
 │   └── test_projects_api.py
-├── .github/
-│   └── workflows/
-│       └── ci.yml
 ├── docs/
 │   └── ARCHITECTURE.md
-├── .env.example
-├── .gitignore
-├── SECURITY.md
-├── requirements-dev.txt
+├── .github/workflows/ci.yml
 ├── requirements.txt
+├── requirements-dev.txt
+├── .env.example
+├── SECURITY.md
 └── README.md
 ```
 
-## Requirements
+---
 
-- Python 3.10 or newer
-- pip
+## Quick Start
 
-## Run locally
+### Prerequisites
+- Python **3.10** or newer
+- `pip`
 
-Run these commands from the repository root.
+### 1. Clone the repository
 
-### 1. Create and activate a virtual environment
+```bash
+git clone https://github.com/aydafateh/Ayda-Dev-Hub-v2.git
+cd Ayda-Dev-Hub-v2
+```
 
-**Windows PowerShell**
+### 2. Create & activate a virtual environment
 
+**Windows (PowerShell)**
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux**
-
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 2. Install dependencies
+### 3. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 3. Start the application
+### 4. Run the application
 
 ```bash
 python -m backend.app
 ```
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser. The Flask server serves both the frontend and API, so opening `index.html` directly with `file://` is not the supported run method.
+Open **[http://127.0.0.1:5000](http://127.0.0.1:5000)** in your browser.
 
-The SQLite database is created automatically as `devhub.db` in the repository root. To use another location, set `DEVHUB_DATABASE` before starting the server.
+> The Flask server serves both the frontend and the API.  
+> Opening `index.html` directly via `file://` is **not** supported.
 
-**PowerShell example:**
+The SQLite database (`devhub.db`) is created automatically in the project root.  
+To use a custom path:
 
 ```powershell
+# PowerShell example
 $env:DEVHUB_DATABASE = "C:\path\to\devhub.db"
 python -m backend.app
 ```
 
-## API reference
+---
 
-Base URL: `/api/v1`
+## API Reference
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/health` | Health check |
-| GET | `/projects` | List all projects |
-| POST | `/projects` | Create a project |
-| GET | `/projects/{id}` | Get one project |
-| PUT | `/projects/{id}` | Update project fields |
-| DELETE | `/projects/{id}` | Delete a project |
+**Base URL:** `/api/v1`
 
-Example project payload:
+| Method   | Endpoint            | Description              |
+|----------|---------------------|--------------------------|
+| `GET`    | `/health`           | Health check             |
+| `GET`    | `/projects`         | List all projects        |
+| `POST`   | `/projects`         | Create a new project     |
+| `GET`    | `/projects/{id}`    | Get a single project     |
+| `PUT`    | `/projects/{id}`    | Update project fields    |
+| `DELETE` | `/projects/{id}`    | Delete a project         |
+
+### Example payload
 
 ```json
 {
@@ -135,38 +206,71 @@ Example project payload:
 }
 ```
 
-The API validates required fields, category/status values, string lengths, and progress range. Database queries use parameterized SQL statements.
+The API validates required fields, allowed categories/statuses, string lengths, and progress range (0–100). All database queries use parameterized statements.
 
-## Run tests
+---
 
-Install development dependencies and run:
+## Keyboard Shortcuts
+
+| Shortcut     | Action                          |
+|--------------|---------------------------------|
+| `Ctrl + N`   | Add a new note                  |
+| `Ctrl + P`   | Add a new project               |
+| `Ctrl + T`   | Toggle light / dark theme       |
+| `Ctrl + S`   | Show local save information     |
+| `Esc`        | Close open dialog / modal       |
+
+---
+
+## Running Tests
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -v
 ```
 
-The GitHub Actions workflow runs the Python test suite on Python 3.10–3.13 and checks both JavaScript files with Node.js.
+The GitHub Actions CI pipeline runs the full test suite on **Python 3.10 – 3.13** and also checks the JavaScript files.
 
-## Keyboard shortcuts
+---
 
-| Shortcut | Action |
-|---|---|
-| `Ctrl + N` | Add a note |
-| `Ctrl + P` | Add a project |
-| `Ctrl + T` | Toggle theme |
-| `Ctrl + S` | Show local-save information |
-| `Esc` | Close an open dialog |
+## Security & Privacy
 
-## Security and data privacy
+- Designed for **local, single-user** use (binds to `127.0.0.1`)
+- No authentication or multi-user support in the current version
+- Do **not** expose the development server to the public internet
+- Input validation + parameterized SQL + request size limits
+- Database file and environment files are excluded from Git
+- Browser-local data never leaves your machine
 
-- The application is intended for local, single-user use and binds to `127.0.0.1`.
-- Authentication and multi-user authorization are not implemented. Do not expose the development server to a public network.
-- The API validates supported fields, value ranges, and request size; database writes use parameterized SQL and database-level validation triggers.
-- `devhub.db` is a local database and is intentionally excluded from Git.
-- Browser-local information stays in the browser profile where it was created and is not synchronized to a server.
-- Do not commit credentials, private configuration, personal backups, or database files. See [SECURITY.md](SECURITY.md).
+See [SECURITY.md](SECURITY.md) for full details.
 
-## Current scope and future improvements
+---
 
-The project currently provides a single-user local dashboard. Authentication, cloud synchronization, server-side notes/bug storage, automated deployment, and production hosting are not included in this version.
+## Current Scope & Roadmap
+
+| Status      | Item                                      |
+|-------------|-------------------------------------------|
+| Done        | Local project CRUD + filtering            |
+| Done        | Notes & bug tracking (browser-local)      |
+| Done        | Study streaks & achievements              |
+| Done        | Dark / Light theme                        |
+| Planned     | Authentication & multi-device sync         |
+| Planned     | Server-side notes & bug storage           |
+| Planned     | Production deployment guide               |
+
+---
+
+## Contributing
+
+Contributions, issues and feature requests are welcome!  
+Feel free to check the [issues page](https://github.com/aydafateh/Ayda-Dev-Hub-v2/issues).
+
+---
+
+<div align="center">
+
+**Built with care for developers who love clean tools.**
+
+[⬆ Back to top](#ayda-dev-hub)
+
+</div>
