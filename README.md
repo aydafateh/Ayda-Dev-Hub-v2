@@ -45,27 +45,38 @@ It helps you keep projects organized, track bugs and notes, log study sessions, 
 
 ## Screenshots
 
-<div align="center">
-
-### Dashboard
-<img src="docs/images/dashboard.jpg" alt="Dashboard" width="800"/>
-
-### Projects
-<img src="docs/images/projects.jpg" alt="Projects" width="800"/>
-
-### Bug Tracker
-<img src="docs/images/bugs.jpg" alt="Bug Tracker" width="800"/>
-
-### Achievements
-<img src="docs/images/achievements.jpg" alt="Achievements" width="800"/>
-
-### Learning Roadmap
-<img src="docs/images/roadmap.jpg" alt="Learning Roadmap" width="800"/>
-
-### Weekly Planner
-<img src="docs/images/planner.jpg" alt="Weekly Planner" width="800"/>
-
-</div>
+<table>
+<tr>
+<td width="50%" align="center">
+<strong>Dashboard</strong><br>
+<img src="docs/images/dashboard.jpg" alt="Dashboard" width="100%"/>
+</td>
+<td width="50%" align="center">
+<strong>Projects</strong><br>
+<img src="docs/images/projects.jpg" alt="Projects" width="100%"/>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<strong>Bug Tracker</strong><br>
+<img src="docs/images/bugs.jpg" alt="Bug Tracker" width="100%"/>
+</td>
+<td width="50%" align="center">
+<strong>Achievements</strong><br>
+<img src="docs/images/achievements.jpg" alt="Achievements" width="100%"/>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<strong>Learning Roadmap</strong><br>
+<img src="docs/images/roadmap.jpg" alt="Learning Roadmap" width="100%"/>
+</td>
+<td width="50%" align="center">
+<strong>Weekly Planner</strong><br>
+<img src="docs/images/planner.jpg" alt="Weekly Planner" width="100%"/>
+</td>
+</tr>
+</table>
 
 ---
 
