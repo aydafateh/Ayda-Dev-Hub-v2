@@ -1,174 +1,172 @@
-# 🚀 Aida's Dev Hub — V2
+# Aida Dev Hub
 
-A personal **Developer Dashboard** built to manage my learning journey, projects, goals, study plans, and development progress.
+A personal full-stack dashboard for organizing development projects, tracking bugs, keeping notes, and viewing learning achievements.
 
-This project started as a simple HTML & CSS dashboard and is gradually evolving into a real productivity and developer management web application.
+## Tech stack
 
----
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **Backend:** Python 3.10+ and Flask
+- **Database:** SQLite
+- **API:** JSON REST API (`/api/v1`)
 
-## ✨ Features
+## Features
 
-### 📊 Dashboard
+- Create, view, update, delete, search, filter, and favorite projects
+- Track project category, tags, status, and completion progress
+- Keep browser-local notes and bug reports
+- Move bug reports through Open, In Progress, Fixed, and Closed states
+- Track achievements based on project, note, bug, and study activity
+- Record study sessions and calculate the current consecutive-day streak
+- Calculate roadmap progress from completed roadmap items
+- Persist theme preference in the browser
+- Responsive dashboard layout with keyboard shortcuts
 
-* Learning progress tracking
-* Study statistics
-* Current study streak
-* Weekly activity chart
-* Quick actions
+> Projects are stored in SQLite. Notes, bug reports, study-session counts, theme preference, and achievement progress are stored in the current browser using `localStorage`; they are not synchronized between devices.
 
-### 👩‍💻 Developer Profile
-
-* Personal developer profile
-* Skills section
-* Current learning path
-* Backend development roadmap
-
-### 🛣️ Learning Roadmap
-
-* Python Basics
-* Git & GitHub
-* Python Intermediate
-* Linux
-* SQL
-* Django
-
-### 📅 Study Planner
-
-* Weekly planner
-* Daily study plan
-* Task checkboxes
-* Persistent task state using `localStorage`
-
-### 🎯 Goals
-
-* Current learning goal
-* Goal progress tracking
-* Monthly objectives
-
-### 💻 Project Manager
-
-* Add projects
-* Edit projects
-* Delete projects
-* Search projects
-* Project progress tracking
-* Project status
-* Favorite projects ⭐
-* Persistent project data using `localStorage`
-
-### 🎨 UI / UX
-
-* Dark theme
-* Light theme
-* Glassmorphism design
-* Responsive layout
-* Smooth animations
-* Modern dashboard interface
-* Toast notifications
-* Responsive support for desktop, tablet and mobile
-
----
-
-## 🛠️ Technologies
-
-* HTML5
-* CSS3
-* JavaScript
-* Font Awesome
-* Google Fonts
-* LocalStorage API
-
----
-
-## 📁 Project Structure
+## Project structure
 
 ```text
-Aida-Dev-Hub/
-│
-├── index.html
-│
-├── css/
-│   ├── style.css
-│   ├── reset.css
-│   ├── variables.css
-│   ├── layout.css
-│   ├── sidebar.css
-│   ├── topbar.css
-│   ├── hero.css
-│   ├── cards.css
-│   ├── quick-actions.css
-│   ├── progress.css
-│   ├── buttons.css
-│   ├── today-plan.css
-│   ├── goal.css
-│   ├── projects.css
-│   ├── analytics.css
-│   ├── streak.css
-│   ├── animations.css
-│   ├── profile.css
-│   ├── roadmap.css
-│   └── weekly-planner.css
-│
-└── js/
-    ├── script.js
-    └── projects.js
+aida-dev-hub/
+├── backend/
+│   ├── routes/
+│   │   └── projects.py
+│   ├── repositories/
+│   │   └── project_repository.py
+│   ├── __init__.py
+│   ├── app.py
+│   └── database.py
+├── frontend/
+│   ├── css/
+│   │   ├── components.css
+│   │   ├── style.css
+│   │   └── wellpath-theme.css
+│   ├── js/
+│   │   ├── projects.js
+│   │   └── script.js
+│   └── index.html
+├── tests/
+│   └── test_projects_api.py
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── docs/
+│   └── ARCHITECTURE.md
+├── .env.example
+├── .gitignore
+├── SECURITY.md
+├── requirements-dev.txt
+├── requirements.txt
+└── README.md
 ```
 
----
+## Requirements
 
-## 🎯 Project Goal
+- Python 3.10 or newer
+- pip
 
-The main goal of Aida's Dev Hub is to create a personal platform for managing my journey toward becoming a **Python Backend Developer**.
+## Run locally
 
-Instead of being just a static portfolio, the project is designed to become an interactive system for:
+Run these commands from the repository root.
 
-* Learning management
-* Project management
-* Goal tracking
-* Study analytics
-* Developer productivity
+### 1. Create and activate a virtual environment
 
----
+**Windows PowerShell**
 
-## 🔮 Future Plans — V3
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-The project will gradually move from a frontend-only dashboard toward a full-stack application.
+**macOS / Linux**
 
-Planned features include:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-* 📝 Notes Management
-* 🐞 Bug Tracker
-* 🏆 Achievements
-* 📂 Advanced project categories
-* 🖼️ Project image upload
-* 🖱️ Drag & Drop
-* 🔐 Authentication
-* 🗄️ Database
-* 🔌 Backend API
-* 🐍 Python Backend
-* 🌐 GitHub API integration
-* 📈 Advanced analytics
-* 🤖 AI Assistant
+### 2. Install dependencies
 
----
+```bash
+python -m pip install -r requirements.txt
+```
 
-## 📌 Current Version
+### 3. Start the application
 
-**Version:** `V2`
+```bash
+python -m backend.app
+```
 
-**Status:** 🚧 In Development
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser. The Flask server serves both the frontend and API, so opening `index.html` directly with `file://` is not the supported run method.
 
-The project is continuously being improved as I learn new technologies and concepts.
+The SQLite database is created automatically as `devhub.db` in the repository root. To use another location, set `DEVHUB_DATABASE` before starting the server.
 
----
+**PowerShell example:**
 
-## 👩‍💻 Author
+```powershell
+$env:DEVHUB_DATABASE = "C:\path\to\devhub.db"
+python -m backend.app
+```
 
-**Aida Fateh**
+## API reference
 
-Computer Engineering Student
-Future Python Backend Developer 🚀
+Base URL: `/api/v1`
 
----
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Health check |
+| GET | `/projects` | List all projects |
+| POST | `/projects` | Create a project |
+| GET | `/projects/{id}` | Get one project |
+| PUT | `/projects/{id}` | Update project fields |
+| DELETE | `/projects/{id}` | Delete a project |
 
-> **Small progress every day adds up to big results.**
+Example project payload:
+
+```json
+{
+  "title": "Portfolio Website",
+  "description": "A personal portfolio project.",
+  "language": "JavaScript",
+  "category": "frontend",
+  "tags": "HTML, CSS, JavaScript",
+  "progress": 40,
+  "favorite": 0,
+  "status": "In Progress"
+}
+```
+
+The API validates required fields, category/status values, string lengths, and progress range. Database queries use parameterized SQL statements.
+
+## Run tests
+
+Install development dependencies and run:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -v
+```
+
+The GitHub Actions workflow runs the Python test suite on Python 3.10–3.13 and checks both JavaScript files with Node.js.
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl + N` | Add a note |
+| `Ctrl + P` | Add a project |
+| `Ctrl + T` | Toggle theme |
+| `Ctrl + S` | Show local-save information |
+| `Esc` | Close an open dialog |
+
+## Security and data privacy
+
+- The application is intended for local, single-user use and binds to `127.0.0.1`.
+- Authentication and multi-user authorization are not implemented. Do not expose the development server to a public network.
+- The API validates supported fields, value ranges, and request size; database writes use parameterized SQL and database-level validation triggers.
+- `devhub.db` is a local database and is intentionally excluded from Git.
+- Browser-local information stays in the browser profile where it was created and is not synchronized to a server.
+- Do not commit credentials, private configuration, personal backups, or database files. See [SECURITY.md](SECURITY.md).
+
+## Current scope and future improvements
+
+The project currently provides a single-user local dashboard. Authentication, cloud synchronization, server-side notes/bug storage, automated deployment, and production hosting are not included in this version.

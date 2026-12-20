@@ -1,0 +1,227 @@
+/* ========================================
+   Application Styles and Overrides
+   Base theme and reusable components are loaded separately in index.html.
+   ======================================== */
+
+/* ========================================
+   Additional Overrides
+   ======================================== */
+
+/* Mobile menu toggle */
+.mobile-menu-toggle {
+    display: none;
+    position: fixed;
+    top: var(--wp-space-16);
+    left: var(--wp-space-16);
+    z-index: 100;
+    background: var(--wp-sage);
+    color: white;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--wp-radius-md);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: var(--wp-shadow-md);
+}
+
+@media (max-width: 480px) {
+    .mobile-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Dark theme overrides */
+.dark-theme .search {
+    background: var(--wp-surface);
+}
+
+.dark-theme .sidebar {
+    background: var(--wp-surface);
+}
+
+.dark-theme .action {
+    background: var(--wp-surface);
+}
+
+.dark-theme .stat-card {
+    background: var(--wp-surface);
+}
+
+.dark-theme .note {
+    background: var(--wp-surface);
+}
+
+.dark-theme .bug-card {
+    background: var(--wp-surface);
+}
+
+.dark-theme .achievement-card {
+    background: var(--wp-surface);
+}
+
+.dark-theme .roadmap-card {
+    background: var(--wp-surface);
+}
+
+.dark-theme .day-card {
+    background: var(--wp-surface);
+}
+
+.dark-theme .project-card {
+    background: var(--wp-surface);
+}
+
+/* Scrollbar for dark theme */
+.dark-theme::-webkit-scrollbar-track {
+    background: var(--wp-surface);
+}
+
+.dark-theme::-webkit-scrollbar-thumb {
+    background: var(--wp-sage);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.fade-in-delay-1 {
+    animation-delay: 0.1s;
+    opacity: 0;
+}
+
+.fade-in-delay-2 {
+    animation-delay: 0.2s;
+    opacity: 0;
+}
+
+.fade-in-delay-3 {
+    animation-delay: 0.3s;
+    opacity: 0;
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-muted { color: var(--wp-text-muted); }
+.text-sage { color: var(--wp-sage); }
+.text-lavender { color: var(--wp-lavender); }
+
+.mt-8 { margin-top: var(--wp-space-8); }
+.mt-16 { margin-top: var(--wp-space-16); }
+.mt-24 { margin-top: var(--wp-space-24); }
+.mt-32 { margin-top: var(--wp-space-32); }
+
+.mb-8 { margin-bottom: var(--wp-space-8); }
+.mb-16 { margin-bottom: var(--wp-space-16); }
+.mb-24 { margin-bottom: var(--wp-space-24); }
+.mb-32 { margin-bottom: var(--wp-space-32); }
+
+.gap-8 { gap: var(--wp-space-8); }
+.gap-16 { gap: var(--wp-space-16); }
+.gap-24 { gap: var(--wp-space-24); }
+
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-col { display: flex; flex-direction: column; }
+
+.grid { display: grid; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+.rounded { border-radius: var(--wp-radius-md); }
+.rounded-lg { border-radius: var(--wp-radius-lg); }
+.rounded-full { border-radius: var(--wp-radius-full); }
+
+.shadow { box-shadow: var(--wp-shadow-md); }
+.shadow-lg { box-shadow: var(--wp-shadow-lg); }
+
+.hidden { display: none; }
+
+@media (max-width: 768px) {
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+}
+/* Aida Dev Hub — application refinements */
+.section-spaced { margin-top: var(--wp-space-48); }
+.progress-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--wp-space-16); margin-bottom: var(--wp-space-16); }
+.progress-heading h3 { margin-bottom: 0; }
+.section-actions { display: flex; justify-content: flex-start; margin: 0 0 var(--wp-space-16); }
+.btn-block { width: 100%; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 20px; padding: 8px; }
+.theme-toggle:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--wp-sage); outline-offset: 3px; }
+.avatar-initials { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #fff; font-weight: 800; font-size: 38px; background: linear-gradient(135deg, var(--wp-sage), var(--wp-lavender)); }
+.hero-avatar { display: flex; align-items: center; justify-content: center; }
+.action { color: inherit; text-decoration: none; }
+.projects-empty, .empty-state { grid-column: 1 / -1; padding: var(--wp-space-32); color: var(--wp-text-muted); text-align: center; }
+.projects-empty i { display: block; font-size: 36px; margin-bottom: var(--wp-space-12); }
+.project-image { width: 100%; max-height: 190px; object-fit: cover; border-radius: var(--wp-radius-md); margin-bottom: var(--wp-space-12); }
+.project-content { min-width: 0; }
+.project-header, .project-footer, .project-progress-group, .note-footer, .bug-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--wp-space-12); }
+.project-title, .project-description, .bug-title, .bug-description { overflow-wrap: anywhere; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--wp-space-12) 0; }
+.project-tags span { border-radius: var(--wp-radius-full); padding: 3px 9px; background: var(--wp-sage-10); color: var(--wp-text-secondary); font-size: 12px; }
+.project-progress-group { margin-top: var(--wp-space-12); }
+.project-progress-group .progress-bar { flex: 1; }
+.project-progress-label, .project-status, .note-number { color: var(--wp-text-muted); font-size: 12px; }
+.project-actions, .bug-actions { display: flex; align-items: center; gap: var(--wp-space-8); }
+.favorite-btn { border: 0; background: transparent; color: var(--wp-warning); cursor: pointer; font-size: 22px; }
+.btn-danger { background: var(--wp-error); color: #fff; border: 0; }
+.note-footer { margin-top: var(--wp-space-12); }
+.note textarea { resize: vertical; }
+.bug-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--wp-space-12); }
+.bug-meta { flex-wrap: wrap; margin-top: var(--wp-space-16); }
+.bug-priority, .bug-status { font-size: 12px; }
+.achievement-progress { overflow: hidden; height: 7px; background: var(--wp-border); border-radius: var(--wp-radius-full); margin: var(--wp-space-12) 0; }
+.achievement-fill { height: 100%; background: var(--wp-sage); border-radius: inherit; transition: width .25s ease; }
+.toast { opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.toast.show { opacity: 1; pointer-events: auto; }
+.toast-error { border-color: var(--wp-error); }
+.toast-info { border-color: var(--wp-info); }
+.sidebar-nav a { text-decoration: none; }
+.mobile-menu-toggle { border: 0; }
+
+@media (max-width: 768px) {
+    .mobile-menu-toggle { display: flex; align-items: center; justify-content: center; }
+    .sidebar { display: block; position: fixed; inset: 0 auto 0 0; z-index: 999; width: min(280px, 85vw); height: 100vh; transform: translateX(-105%); transition: transform .25s ease; overflow-y: auto; }
+    [dir="rtl"] .sidebar { inset: 0 0 0 auto; transform: translateX(105%); }
+    .sidebar.is-open { transform: translateX(0); }
+    .content { width: 100%; }
+    .hero { flex-direction: column-reverse; align-items: flex-start; padding: var(--wp-space-24); }
+    .hero-text h1 { font-size: clamp(28px, 8vw, 40px); }
+    .quick-actions, .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .section-header { align-items: flex-start; gap: var(--wp-space-12); flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+    .hero-buttons { flex-wrap: wrap; }
+    .quick-actions, .stats-grid { grid-template-columns: 1fr 1fr; }
+    .bug-meta { align-items: flex-start; }
+}
+
+:root {
+    --wp-space-6: 6px;
+    --wp-space-10: 10px;
+    --wp-space-14: 14px;
+}

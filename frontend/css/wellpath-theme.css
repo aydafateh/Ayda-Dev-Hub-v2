@@ -1,0 +1,1312 @@
+/* ========================================
+   WellPath Theme - Professional & Clean
+   ======================================== */
+
+:root {
+    /* Primary Colors - Sage */
+    --wp-sage: #7C9A6E;
+    --wp-sage-light: #EDF5EB;
+    --wp-sage-dark: #5A7A4E;
+    --wp-sage-10: rgba(124, 154, 110, 0.1);
+    --wp-sage-20: rgba(124, 154, 110, 0.2);
+
+    /* Secondary Colors */
+    --wp-lavender: #B4A7D6;
+    --wp-lavender-light: #F5F0FB;
+    --wp-lavender-10: rgba(180, 167, 214, 0.1);
+
+    --wp-peach: #FFCBA4;
+    --wp-peach-light: #FFF5ED;
+
+    /* Neutrals */
+    --wp-bg: #FAF8FF;
+    --wp-surface: #FFFFFF;
+    --wp-text: #2D2B32;
+    --wp-text-secondary: #6B6772;
+    --wp-text-muted: #A8A29E;
+    --wp-border: #E8E4EE;
+    --wp-border-hover: #D1CBD9;
+
+    /* Semantic */
+    --wp-success: #7C9A6E;
+    --wp-warning: #E0A849;
+    --wp-error: #C97A7A;
+    --wp-info: #B4A7D6;
+
+    /* Shadows - Soft & Clean */
+    --wp-shadow-sm: 0 2px 8px rgba(45, 43, 50, 0.06);
+    --wp-shadow-md: 0 4px 16px rgba(45, 43, 50, 0.08);
+    --wp-shadow-lg: 0 8px 32px rgba(45, 43, 50, 0.10);
+    --wp-shadow-xl: 0 12px 48px rgba(45, 43, 50, 0.12);
+
+    /* Typography */
+    --wp-font-headline: 'Nunito', sans-serif;
+    --wp-font-body: 'Poppins', sans-serif;
+    --wp-font-mono: 'Source Code Pro', monospace;
+
+    /* Border Radius */
+    --wp-radius-sm: 8px;
+    --wp-radius-md: 12px;
+    --wp-radius-lg: 16px;
+    --wp-radius-xl: 20px;
+    --wp-radius-full: 9999px;
+
+    /* Spacing */
+    --wp-space-4: 4px;
+    --wp-space-8: 8px;
+    --wp-space-12: 12px;
+    --wp-space-16: 16px;
+    --wp-space-20: 20px;
+    --wp-space-24: 24px;
+    --wp-space-32: 32px;
+    --wp-space-40: 40px;
+    --wp-space-48: 48px;
+    --wp-space-64: 64px;
+
+    /* Transitions */
+    --wp-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Theme */
+.dark-theme {
+    --wp-bg: #1A1A2E;
+    --wp-surface: #2D2B44;
+    --wp-text: #F0EDF5;
+    --wp-text-secondary: #B8B0C8;
+    --wp-text-muted: #8A8498;
+    --wp-border: #3D3B55;
+    --wp-border-hover: #4D4B65;
+    --wp-lavender-light: #3D3B55;
+    --wp-sage-light: #2D3D2E;
+}
+
+/* ========================================
+   Base Reset
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--wp-font-body);
+    background: var(--wp-bg);
+    color: var(--wp-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    font-weight: 400;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: clamp(22px, 3vw, 30px);
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: clamp(18px, 2vw, 22px);
+}
+
+/* متن‌ها با فاصله‌ی بهتر */
+p, li, .text-body {
+    line-height: 1.7;
+    color: var(--wp-text-secondary);
+}
+
+/* لینک‌های با زیرخط نرم */
+a:not(.btn) {
+    position: relative;
+    text-decoration: none;
+    color: var(--wp-sage);
+    font-weight: 500;
+    transition: var(--wp-transition);
+}
+
+a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--wp-sage);
+    transition: var(--wp-transition);
+}
+
+a:not(.btn):hover::after {
+    width: 100%;
+}
+/* ========================================
+   Typography
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--wp-font-headline);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--wp-text);
+}
+
+h1 { font-size: 36px; }
+h2 { font-size: 28px; }
+h3 { font-size: 22px; }
+h4 { font-size: 18px; }
+
+p {
+    color: var(--wp-text-secondary);
+}
+
+a {
+    color: var(--wp-sage);
+    text-decoration: none;
+    transition: var(--wp-transition);
+}
+
+a:hover {
+    color: var(--wp-sage-dark);
+}
+
+/* ========================================
+   Container & Layout
+   ======================================== */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.content {
+    flex: 1;
+    padding: var(--wp-space-32) var(--wp-space-40);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   Sidebar
+   ======================================== */
+
+.sidebar {
+    width: 260px;
+    padding: var(--wp-space-32) var(--wp-space-24);
+    background: var(--wp-surface);
+    border-right: 1px solid var(--wp-border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--wp-space-12);
+    font-family: var(--wp-font-headline);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--wp-sage);
+    margin-bottom: var(--wp-space-40);
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--wp-sage);
+    border-radius: var(--wp-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+}
+
+.sidebar-nav {
+    flex: 1;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li {
+    border-radius: var(--wp-radius-md);
+    transition: var(--wp-transition);
+}
+
+.sidebar-nav li:hover {
+    background: var(--wp-sage-10);
+}
+
+.sidebar-nav li.active {
+    background: var(--wp-sage-10);
+    color: var(--wp-sage);
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: var(--wp-space-12);
+    padding: var(--wp-space-12) var(--wp-space-16);
+    color: var(--wp-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--wp-transition);
+    width: 100%;
+}
+
+.sidebar-nav li.active a {
+    color: var(--wp-sage);
+    font-weight: 600;
+}
+
+.sidebar-nav a i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.sidebar-footer {
+    padding-top: var(--wp-space-24);
+    border-top: 1px solid var(--wp-border);
+    font-size: 12px;
+    color: var(--wp-text-muted);
+    text-align: center;
+}
+
+/* ========================================
+   Topbar
+   ======================================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--wp-space-32);
+    padding: var(--wp-space-16) 0;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: var(--wp-space-12);
+    padding: 0 var(--wp-space-16);
+    height: 44px;
+    background: var(--wp-surface);
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-md);
+    transition: var(--wp-transition);
+    flex: 1;
+    max-width: 400px;
+}
+
+.search:focus-within {
+    border-color: var(--wp-sage);
+    box-shadow: 0 0 0 4px var(--wp-sage-10);
+}
+
+.search input {
+    border: none;
+    background: none;
+    outline: none;
+    color: var(--wp-text);
+    font-family: var(--wp-font-body);
+    font-size: 14px;
+    width: 100%;
+}
+
+.search input::placeholder {
+    color: var(--wp-text-muted);
+}
+
+.search i {
+    color: var(--wp-text-muted);
+}
+
+.top-icons {
+    display: flex;
+    align-items: center;
+    gap: var(--wp-space-16);
+}
+
+.top-icons i {
+    font-size: 20px;
+    color: var(--wp-text-secondary);
+    cursor: pointer;
+    transition: var(--wp-transition);
+}
+
+.top-icons i:hover {
+    color: var(--wp-sage);
+}
+
+.profile-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--wp-sage);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--wp-transition);
+}
+
+.profile-image:hover {
+    transform: scale(1.05);
+    box-shadow: var(--wp-shadow-md);
+}
+
+/* ========================================
+   Cards Grid
+   ======================================== */
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--wp-space-20);
+    margin: var(--wp-space-24) 0;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wp-space-8);
+    padding: 0 var(--wp-space-24);
+    height: 44px;
+    font-family: var(--wp-font-body);
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--wp-radius-md);
+    cursor: pointer;
+
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.01em;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ریپل افکت */
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.2), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn:hover::after {
+    opacity: 1;
+}
+
+/* دکمه‌های با آیکون */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wp-space-8);
+}
+
+/* دکمه‌های گرد (برای آیکون‌ها) */
+.btn-circle {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-circle.btn-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+}
+
+/* دکمه‌های outline */
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--wp-sage);
+    color: var(--wp-sage);
+}
+
+.btn-outline:hover {
+    background: var(--wp-sage);
+    color: white;
+}
+
+.btn-outline-secondary {
+    border-color: var(--wp-lavender);
+    color: var(--wp-lavender);
+}
+
+.btn-outline-secondary:hover {
+    background: var(--wp-lavender);
+    color: white;
+}
+
+.btn-primary {
+    background: var(--wp-sage);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--wp-sage-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--wp-shadow-md);
+}
+
+.btn-secondary {
+    background: var(--wp-lavender-light);
+    color: var(--wp-sage);
+    border: 1px solid var(--wp-border);
+}
+
+.btn-secondary:hover {
+    background: var(--wp-border);
+    transform: translateY(-2px);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--wp-text-secondary);
+}
+
+.btn-ghost:hover {
+    background: var(--wp-sage-10);
+    color: var(--wp-sage);
+}
+
+.btn-sm {
+    height: 36px;
+    padding: 0 var(--wp-space-16);
+    font-size: 13px;
+}
+
+.btn-lg {
+    height: 52px;
+    padding: 0 var(--wp-space-32);
+    font-size: 17px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ========================================
+   Cards
+   ======================================== */
+
+.card,
+.project-card,
+.bug-card,
+.note,
+.day-card,
+.roadmap-card,
+.stat-card,
+.action {
+    background: var(--wp-surface);
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-lg);
+    padding: var(--wp-space-20);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+/* هدر کارت‌ها */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--wp-space-12);
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--wp-text);
+    margin: 0;
+}
+
+.card-subtitle {
+    font-size: 13px;
+    color: var(--wp-text-muted);
+}
+
+/* کارت‌ها با آیکون کوچک تزئینی */
+.card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--wp-radius-md);
+    background: var(--wp-sage-10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--wp-sage);
+    flex-shrink: 0;
+}
+
+/* کارت‌ها با حاشیه رنگی بالا */
+.card-accent-top {
+    border-top: 3px solid var(--wp-sage);
+}
+
+.card-accent-top-lavender {
+    border-top: 3px solid var(--wp-lavender);
+}
+
+.card-accent-top-peach {
+    border-top: 3px solid var(--wp-peach);
+}
+
+/* کارت‌ها با سایه‌ی نرم‌تر */
+.card-soft {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.card-soft:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    transform: translateY(-4px);
+}
+.card:hover {
+    box-shadow: var(--wp-shadow-md);
+    transform: translateY(-4px);
+}
+
+.card-elevated {
+    background: var(--wp-surface);
+    border: none;
+    border-radius: var(--wp-radius-lg);
+    padding: var(--wp-space-24);
+    box-shadow: var(--wp-shadow-md);
+    transition: var(--wp-transition);
+}
+
+.card-elevated:hover {
+    box-shadow: var(--wp-shadow-lg);
+    transform: translateY(-6px);
+}
+
+/* ========================================
+   Inputs
+   ======================================== */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wp-space-6);
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wp-text);
+}
+
+.input-field {
+    padding: 0 var(--wp-space-16);
+    height: 44px;
+    font-family: var(--wp-font-body);
+    font-size: 15px;
+    color: var(--wp-text);
+    background: var(--wp-surface);
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-md);
+    transition: var(--wp-transition);
+    outline: none;
+    width: 100%;
+}
+
+.input-field:focus {
+    border-color: var(--wp-sage);
+    box-shadow: 0 0 0 4px var(--wp-sage-10);
+}
+
+.input-field:hover {
+    border-color: var(--wp-border-hover);
+}
+
+textarea.input-field {
+    height: auto;
+    padding: var(--wp-space-12) var(--wp-space-16);
+    resize: vertical;
+    min-height: 100px;
+}
+
+.input-helper {
+    font-size: 13px;
+    color: var(--wp-text-muted);
+}
+
+/* ========================================
+   Project Card
+   ======================================== */
+
+.project-card {
+    background: var(--wp-surface);
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-lg);
+    overflow: hidden;
+    transition: var(--wp-transition);
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--wp-shadow-lg);
+    border-color: var(--wp-sage);
+}
+
+.project-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: var(--wp-sage-light);
+}
+
+.project-content {
+    padding: var(--wp-space-20);
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--wp-space-8);
+}
+
+.project-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.project-description {
+    font-size: 14px;
+    color: var(--wp-text-secondary);
+    margin-bottom: var(--wp-space-16);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--wp-space-8);
+    margin-bottom: var(--wp-space-16);
+}
+
+.project-tags span {
+    padding: 2px var(--wp-space-12);
+    background: var(--wp-lavender-light);
+    color: var(--wp-text-secondary);
+    border-radius: var(--wp-radius-full);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.project-category {
+    display: inline-block;
+    padding: 2px var(--wp-space-12);
+    border-radius: var(--wp-radius-full);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: var(--wp-space-12);
+}
+
+.project-category.frontend {
+    background: #EBF5FF;
+    color: #3B82F6;
+}
+.project-category.backend {
+    background: #ECFDF5;
+    color: #059669;
+}
+.project-category.fullstack {
+    background: #F5F3FF;
+    color: #7C3AED;
+}
+.project-category.python {
+    background: #FFFBEB;
+    color: #D97706;
+}
+.project-category.other {
+    background: var(--wp-border);
+    color: var(--wp-text-muted);
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--wp-border);
+    border-radius: var(--wp-radius-full);
+    overflow: hidden;
+    margin: var(--wp-space-12) 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--wp-sage), var(--wp-sage-dark));
+    border-radius: var(--wp-radius-full);
+    transition: width 0.8s ease;
+}
+
+.project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--wp-space-12);
+    padding-top: var(--wp-space-12);
+    border-top: 1px solid var(--wp-border);
+}
+
+.project-footer .status {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--wp-text-secondary);
+}
+
+.project-actions {
+    display: flex;
+    gap: var(--wp-space-8);
+}
+
+.project-actions button {
+    padding: 4px var(--wp-space-12);
+    border: none;
+    border-radius: var(--wp-radius-sm);
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--wp-transition);
+}
+
+.btn-edit {
+    background: var(--wp-lavender-light);
+    color: var(--wp-lavender);
+}
+
+.btn-edit:hover {
+    background: var(--wp-lavender);
+    color: white;
+}
+
+.btn-delete {
+    background: #FEE2E2;
+    color: #EF4444;
+}
+
+.btn-delete:hover {
+    background: #EF4444;
+    color: white;
+}
+
+/* Favorite */
+.favorite-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    transition: var(--wp-transition);
+    color: var(--wp-text-muted);
+}
+
+.favorite-btn.active {
+    color: #F59E0B;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.2);
+}
+
+/* ========================================
+   Category Filter
+   ======================================== */
+
+.category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--wp-space-8);
+    margin: var(--wp-space-16) 0;
+}
+
+.category-btn {
+    padding: 6px var(--wp-space-16);
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-full);
+    background: transparent;
+    color: var(--wp-text-secondary);
+    font-family: var(--wp-font-body);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--wp-transition);
+}
+
+.category-btn:hover {
+    border-color: var(--wp-sage);
+    color: var(--wp-text);
+}
+
+.category-btn.active {
+    background: var(--wp-sage);
+    color: white;
+    border-color: var(--wp-sage);
+}
+
+/* ========================================
+   Modal
+   ======================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--wp-surface);
+    border-radius: var(--wp-radius-xl);
+    padding: var(--wp-space-32);
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--wp-shadow-xl);
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-bottom: var(--wp-space-24);
+}
+
+.close-modal {
+    position: absolute;
+    top: var(--wp-space-16);
+    right: var(--wp-space-20);
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--wp-text-muted);
+    transition: var(--wp-transition);
+    border: none;
+    background: none;
+}
+
+.close-modal:hover {
+    color: var(--wp-text);
+    transform: rotate(90deg);
+}
+
+/* ========================================
+   Toast
+   ======================================== */
+
+/* ========================================
+   بهتر - Toast Enhancements
+   ======================================== */
+
+#toast {
+    position: fixed;
+    bottom: var(--wp-space-32);
+    right: var(--wp-space-32);
+    padding: var(--wp-space-14) var(--wp-space-24);
+    background: var(--wp-text);
+    color: white;
+    border-radius: var(--wp-radius-md);
+    display: flex;
+    align-items: center;
+    gap: var(--wp-space-12);
+    box-shadow: var(--wp-shadow-lg);
+    transform: translateY(100px) scale(0.9);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 9999;
+    min-width: 200px;
+    max-width: 400px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#toast.show {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+#toast i {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+#toast .toast-icon-success { color: var(--wp-sage); }
+#toast .toast-icon-error { color: var(--wp-error); }
+#toast .toast-icon-warning { color: var(--wp-warning); }
+#toast .toast-icon-info { color: var(--wp-lavender); }
+
+/* Toast انواع مختلف */
+#toast.success { border-left: 4px solid var(--wp-sage); }
+#toast.error { border-left: 4px solid var(--wp-error); }
+#toast.warning { border-left: 4px solid var(--wp-warning); }
+#toast.info { border-left: 4px solid var(--wp-lavender); }
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 1024px) {
+    .content {
+        padding: var(--wp-space-24);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+        padding: var(--wp-space-20) var(--wp-space-16);
+    }
+
+    .content {
+        padding: var(--wp-space-16);
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .topbar {
+        flex-direction: column;
+        gap: var(--wp-space-16);
+    }
+
+    .search {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        display: none;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        margin: var(--wp-space-16);
+        padding: var(--wp-space-20);
+    }
+}
+/* ========================================
+   بهتر - Form Enhancements
+   ======================================== */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wp-space-6);
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--wp-text);
+    letter-spacing: 0.01em;
+}
+
+.input-group label .required {
+    color: var(--wp-error);
+    margin-right: var(--wp-space-4);
+}
+
+.input-field {
+    height: 44px;
+    padding: 0 var(--wp-space-16);
+    font-family: var(--wp-font-body);
+    font-size: 14px;
+    color: var(--wp-text);
+    background: var(--wp-surface);
+    border: 1.5px solid var(--wp-border);
+    border-radius: var(--wp-radius-md);
+    transition: all 0.25s ease;
+    outline: none;
+    width: 100%;
+}
+
+.input-field::placeholder {
+    color: var(--wp-text-muted);
+    font-weight: 400;
+}
+
+.input-field:hover {
+    border-color: var(--wp-border-hover);
+}
+
+.input-field:focus {
+    border-color: var(--wp-sage);
+    box-shadow: 0 0 0 4px var(--wp-sage-10);
+}
+
+.input-field.error {
+    border-color: var(--wp-error);
+    box-shadow: 0 0 0 4px rgba(201, 122, 122, 0.15);
+}
+
+.input-field.success {
+    border-color: var(--wp-success);
+    box-shadow: 0 0 0 4px rgba(124, 154, 110, 0.15);
+}
+
+.input-field:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: var(--wp-lavender-light);
+}
+
+/* فیلدهای با آیکون */
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon .input-field {
+    padding-left: 44px;
+}
+
+.input-with-icon .input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--wp-text-muted);
+    font-size: 16px;
+}
+
+/* Select با استایل بهتر */
+select.input-field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%236B6772'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+/* Checkbox & Radio بهتر */
+.checkbox-wrapper,
+.radio-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--wp-space-10);
+    cursor: pointer;
+    padding: var(--wp-space-4) 0;
+}
+
+.checkbox-wrapper input[type="checkbox"],
+.radio-wrapper input[type="radio"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--wp-border-hover);
+    border-radius: var(--wp-radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked {
+    background: var(--wp-sage);
+    border-color: var(--wp-sage);
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.radio-wrapper input[type="radio"] {
+    border-radius: 50%;
+}
+
+.radio-wrapper input[type="radio"]:checked {
+    border-color: var(--wp-sage);
+}
+
+.radio-wrapper input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: var(--wp-sage);
+    border-radius: 50%;
+}
+
+.checkbox-wrapper input:disabled,
+.radio-wrapper input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.checkbox-label,
+.radio-label {
+    font-size: 14px;
+    color: var(--wp-text);
+    user-select: none;
+}
+/* ========================================
+   بهتر - Table & List Enhancements
+   ======================================== */
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--wp-radius-lg);
+    border: 1px solid var(--wp-border);
+    background: var(--wp-surface);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+table thead {
+    background: var(--wp-lavender-light);
+}
+
+table th {
+    padding: var(--wp-space-12) var(--wp-space-16);
+    text-align: right;
+    font-weight: 600;
+    color: var(--wp-text-secondary);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+table td {
+    padding: var(--wp-space-12) var(--wp-space-16);
+    border-bottom: 1px solid var(--wp-border);
+    color: var(--wp-text);
+}
+
+table tbody tr:hover {
+    background: var(--wp-lavender-light);
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* لیست‌های مرتب */
+.list-clean {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list-clean li {
+    padding: var(--wp-space-10) var(--wp-space-4);
+    border-bottom: 1px solid var(--wp-border);
+    display: flex;
+    align-items: center;
+    gap: var(--wp-space-12);
+}
+
+.list-clean li:last-child {
+    border-bottom: none;
+}
+
+.list-clean li .list-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--wp-sage);
+    flex-shrink: 0;
+}
+
+.list-clean li .list-bullet.lavender {
+    background: var(--wp-lavender);
+}
+
+.list-clean li .list-bullet.peach {
+    background: var(--wp-peach);
+}
+/* ========================================
+   بهتر - Scrollbar Enhancements
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--wp-border-hover);
+    border-radius: var(--wp-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--wp-sage);
+}
+
+/* اسکرول نرم برای کل صفحه */
+html {
+    scroll-behavior: smooth;
+}
+
+/* نوار کناری با اسکرول نرم */
+.sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--wp-border-hover) transparent;
+}

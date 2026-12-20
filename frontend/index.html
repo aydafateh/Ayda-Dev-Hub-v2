@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aida Dev Hub — a personal dashboard for learning, projects, notes and bug tracking.">
+    <title>Aida Dev Hub</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Stylesheets: design system, components, then application overrides -->
+    <link rel="stylesheet" href="css/wellpath-theme.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+
+<button class="mobile-menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+</button>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            Aida Dev Hub
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <ul>
+                <li class="active"><a href="#dashboard"><i class="fa-solid fa-house" aria-hidden="true"></i>Dashboard</a></li>
+                <li><a href="#roadmap"><i class="fa-solid fa-road" aria-hidden="true"></i>Roadmap</a></li>
+                <li><a href="#weekly-planner"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Planner</a></li>
+                <li><a href="#notes"><i class="fa-solid fa-book" aria-hidden="true"></i>Notes</a></li>
+                <li><a href="#projects"><i class="fa-solid fa-code" aria-hidden="true"></i>Projects</a></li>
+                <li><a href="#bugs"><i class="fa-solid fa-bug" aria-hidden="true"></i>Bugs</a></li>
+                <li><a href="#achievements"><i class="fa-solid fa-trophy" aria-hidden="true"></i>Achievements</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Version 3.0 • Aida Dev Hub</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content" id="dashboard">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="Search projects..." aria-label="Search projects">
+            </div>
+            <div class="top-icons">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+                    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                </button>
+                <div class="profile-image" role="img" aria-label="Aida profile">AF</div>
+            </div>
+        </header>
+
+        <!-- Page Title -->
+        <div class="page-title">
+            <h4>Dashboard</h4>
+            <span>Home / Dashboard</span>
+        </div>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Welcome Back <span>Aida</span></h1>
+                <p>Building my path to becoming a Backend Developer</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="start-learning" type="button">
+                        <i class="fa-solid fa-leaf"></i> Start Learning
+                    </button>
+                    <button class="btn btn-secondary" id="view-roadmap" type="button">
+                        View Roadmap <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-avatar">
+                <span class="avatar-initials" aria-hidden="true">AF</span>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <!-- مثال: کارت آمار با کلاس‌های جدید -->
+        <section class="stats-grid">
+            <div class="stat-card card-accent-top">
+                <div class="card-header">
+                    <span class="card-title">📚 Today's Sessions</span>
+                </div>
+                <div class="stat-value" id="today-study">0</div>
+            </div>
+            <div class="stat-card card-accent-top-lavender">
+                <div class="card-header">
+                    <span class="card-title">🔥 Current Streak</span>
+                </div>
+                <div class="stat-value" id="current-streak">0</div>
+            </div>
+            <div class="stat-card card-accent-top-peach">
+                <div class="card-header">
+                    <span class="card-title">💻 Active Projects</span>
+                </div>
+                <div class="stat-value" id="active-projects">0</div>
+            </div>
+            <div class="stat-card card-accent-top">
+                <div class="card-header">
+                    <span class="card-title">🎯 Roadmap Progress</span>
+                </div>
+                <div class="stat-value" id="roadmap-progress">5%</div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <a class="action" href="#notes">
+                <i class="fa-solid fa-book" aria-hidden="true"></i>
+                <h4>Notes</h4>
+            </a>
+            <a class="action" href="#projects">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                <h4>Projects</h4>
+            </a>
+            <a class="action" href="#weekly-planner">
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                <h4>Planner</h4>
+            </a>
+            <a class="action" href="#achievements">
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                <h4>Achievements</h4>
+            </a>
+        </section>
+
+        <!-- Progress -->
+        <section class="progress-section">
+            <div class="progress-heading">
+                <h3>Learning Progress</h3>
+                <button class="btn btn-primary btn-sm" id="log-study-session" type="button">Log Study Session</button>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-label="Learning roadmap completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="text-muted" id="progress-text">0%</span>
+        </section>
+
+        <!-- ===== Projects ===== -->
+        <section class="recent-projects section-spaced" id="projects">
+            <div class="section-header">
+                <h2>💻 Recent Projects</h2>
+                <div>
+                    <button class="btn btn-secondary btn-sm" id="show-favorites" type="button">
+                        ⭐ Favorites
+                    </button>
+                </div>
+            </div>
+
+            <div class="category-filter">
+                <button class="category-btn active" data-category="all">📂 All</button>
+                <button class="category-btn" data-category="frontend">🎨 Frontend</button>
+                <button class="category-btn" data-category="backend">⚙️ Backend</button>
+                <button class="category-btn" data-category="fullstack">🌐 Fullstack</button>
+                <button class="category-btn" data-category="python">🐍 Python</button>
+                <button class="category-btn" data-category="other">📦 Other</button>
+            </div>
+
+            <div class="section-actions">
+                <button class="btn btn-primary" id="add-project" type="button">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Project
+                </button>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ===== Bugs ===== -->
+        <section class="bug-section section-spaced" id="bugs">
+            <div class="section-header">
+                <h2>🐞 Bug Tracker</h2>
+                <div>
+                    <button class="btn btn-primary btn-sm" id="add-bug" type="button">
+                        <i class="fa-solid fa-plus"></i> Add Bug
+                    </button>
+                    <select id="bug-filter" class="input-field" aria-label="Filter bug reports">
+                        <option value="all">All Bugs</option>
+                        <option value="open">🐛 Open</option>
+                        <option value="in-progress">🔄 In Progress</option>
+                        <option value="fixed">✅ Fixed</option>
+                        <option value="closed">🔒 Closed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="bugs-grid" id="bugs-container">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ===== Achievements ===== -->
+        <section class="achievements-section section-spaced" id="achievements">
+            <div class="section-header">
+                <h2>🏆 Achievements</h2>
+                <span class="text-muted" id="achievement-count">0 / 10 Unlocked</span>
+            </div>
+            <div class="achievements-grid" id="achievements-container">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ===== Notes ===== -->
+        <section class="notes-section section-spaced" id="notes">
+            <div class="section-header">
+                <h2>📝 My Notes</h2>
+                <button class="btn btn-primary btn-sm" id="add-note" type="button">
+                    <i class="fa-solid fa-plus"></i> Add Note
+                </button>
+            </div>
+            <div class="notes-grid" id="notes-container">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ===== Roadmap ===== -->
+        <section class="roadmap-section section-spaced" id="roadmap">
+            <div class="section-header">
+                <h2>🛣 Learning Roadmap</h2>
+                <span class="text-muted">My Journey</span>
+            </div>
+            <div class="roadmap-grid">
+                <div class="roadmap-card completed">
+                    <span class="roadmap-icon">✅</span>
+                    <h4>Python Basics</h4>
+                    <p class="text-muted">Completed</p>
+                </div>
+                <div class="roadmap-card completed">
+                    <span class="roadmap-icon">✅</span>
+                    <h4>Python Intermediate</h4>
+                    <p class="text-muted">Completed</p>
+                </div>
+                <div class="roadmap-card active">
+                    <span class="roadmap-icon">🐍</span>
+                    <h4>Python Advanced</h4>
+                    <p class="text-muted">In Progress</p>
+                </div>
+                <div class="roadmap-card completed">
+                    <span class="roadmap-icon">🚀</span>
+                    <h4>Git & GitHub</h4>
+                    <p class="text-muted">Completed</p>
+                </div>
+                <div class="roadmap-card active">
+                    <span class="roadmap-icon">⚙️</span>
+                    <h4>Linux & SQL</h4>
+                    <p class="text-muted">In Progress</p>
+                </div>
+                <div class="roadmap-card">
+                    <span class="roadmap-icon">📊</span>
+                    <h4>Data Analysis</h4>
+                    <p class="text-muted">Learning Path</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Planner ===== -->
+        <section class="weekly-planner section-spaced" id="weekly-planner">
+            <div class="section-header">
+                <h2>📅 Weekly Planner</h2>
+                <span class="text-muted">This Week</span>
+            </div>
+            <div class="planner-grid">
+                <div class="day-card">
+                    <h4>Saturday</h4>
+                    <ul>
+                        <li>Git Practice</li>
+                        <li>Read Pro Git</li>
+                    </ul>
+                </div>
+                <div class="day-card">
+                    <h4>Sunday</h4>
+                    <ul>
+                        <li>HTML Dashboard</li>
+                        <li>CSS Styling</li>
+                    </ul>
+                </div>
+                <div class="day-card">
+                    <h4>Monday</h4>
+                    <ul>
+                        <li>Python Review</li>
+                    </ul>
+                </div>
+                <div class="day-card">
+                    <h4>Tuesday</h4>
+                    <ul>
+                        <li>GitHub Project</li>
+                    </ul>
+                </div>
+                <div class="day-card">
+                    <h4>Wednesday</h4>
+                    <ul>
+                        <li>Linux Basics</li>
+                    </ul>
+                </div>
+                <div class="day-card">
+                    <h4>Thursday</h4>
+                    <ul>
+                        <li>Portfolio</li>
+                    </ul>
+                </div>
+                <div class="day-card">
+                    <h4>Friday</h4>
+                    <ul>
+                        <li>Review Week</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ===== Modals ===== -->
+
+<!-- Project Modal -->
+<div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-content">
+        <button class="close-modal" id="close-modal" type="button" aria-label="Close project dialog">&times;</button>
+        <h2 id="modal-title">🌱 Add New Project</h2>
+
+        <div class="input-group">
+            <label for="project-title">Project Title *</label>
+            <input type="text" id="project-title" class="input-field" placeholder="Enter project title" maxlength="120" required>
+        </div>
+
+        <div class="input-group">
+            <label for="project-description">Description</label>
+            <textarea id="project-description" class="input-field" placeholder="Describe your project..." rows="3" maxlength="2000"></textarea>
+        </div>
+
+        <div class="input-group">
+            <label for="project-tags">Tags</label>
+            <input type="text" id="project-tags" class="input-field" placeholder="HTML, CSS, JavaScript" maxlength="500">
+            <span class="input-helper">Separate tags with commas</span>
+        </div>
+
+        <div class="input-group">
+            <label for="project-category">Category</label>
+            <select id="project-category" class="input-field">
+                <option value="frontend">🎨 Frontend</option>
+                <option value="backend">⚙️ Backend</option>
+                <option value="fullstack">🌐 Fullstack</option>
+                <option value="python">🐍 Python</option>
+                <option value="other">📦 Other</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="project-progress">Progress (0-100)</label>
+            <input type="number" id="project-progress" class="input-field" placeholder="0" min="0" max="100" step="1" required>
+        </div>
+
+        <button id="save-project-btn" class="btn btn-primary btn-block" type="button">
+            <i class="fa-solid fa-check"></i> Save Project
+        </button>
+    </div>
+</div>
+
+<!-- Bug Modal -->
+<div class="modal" id="bug-modal" role="dialog" aria-modal="true" aria-labelledby="bug-modal-title" aria-hidden="true">
+    <div class="modal-content">
+        <button class="close-modal" id="close-bug-modal" type="button" aria-label="Close bug dialog">&times;</button>
+        <h2 id="bug-modal-title">🐞 Add New Bug</h2>
+
+        <div class="input-group">
+            <label for="bug-title">Bug Title *</label>
+            <input type="text" id="bug-title" class="input-field" placeholder="Enter bug title" maxlength="120" required>
+        </div>
+
+        <div class="input-group">
+            <label for="bug-description">Description *</label>
+            <textarea id="bug-description" class="input-field" placeholder="Describe the bug..." rows="3" maxlength="2000" required></textarea>
+        </div>
+
+        <div class="input-group">
+            <label for="bug-priority">Priority</label>
+            <select id="bug-priority" class="input-field">
+                <option value="high">🔴 High Priority</option>
+                <option value="medium" selected>🟡 Medium Priority</option>
+                <option value="low">🟢 Low Priority</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="bug-status">Status</label>
+            <select id="bug-status" class="input-field">
+                <option value="open">🐛 Open</option>
+                <option value="in-progress">🔄 In Progress</option>
+                <option value="fixed">✅ Fixed</option>
+                <option value="closed">🔒 Closed</option>
+            </select>
+        </div>
+
+        <button id="save-bug-btn" class="btn btn-primary btn-block" type="button">
+            <i class="fa-solid fa-check"></i> Save Bug
+        </button>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Success</span>
+</div>
+
+<!-- Scripts -->
+<script src="js/projects.js" defer></script>
+<script src="js/script.js" defer></script>
+
+</body>
+</html>
