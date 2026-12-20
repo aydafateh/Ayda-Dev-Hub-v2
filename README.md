@@ -16,7 +16,7 @@ to organize projects, track bugs, keep notes, and monitor learning progress.
 
 <br>
 
-[Features](#-features) · [Demo](#-demo) · [Quick Start](#-quick-start) · [API](#-api-reference)
+[Features](#-features) · [Demo](#-demo) · [Screenshots](#-screenshots) · [Quick Start](#-quick-start) · [API](#-api-reference)
 
 </div>
 
@@ -37,7 +37,33 @@ It helps you keep projects organized, track bugs and notes, log study sessions, 
 
 ![Ayda Dev Hub Demo](docs/images/demo.gif)
 
-*Real walkthrough of the dashboard, projects, bugs, achievements, notes, roadmap and planner*
+*Real walkthrough of the full dashboard*
+
+</div>
+
+---
+
+## Screenshots
+
+<div align="center">
+
+### Dashboard
+<img src="docs/images/dashboard.jpg" alt="Dashboard" width="800"/>
+
+### Projects
+<img src="docs/images/projects.jpg" alt="Projects" width="800"/>
+
+### Bug Tracker
+<img src="docs/images/bugs.jpg" alt="Bug Tracker" width="800"/>
+
+### Achievements
+<img src="docs/images/achievements.jpg" alt="Achievements" width="800"/>
+
+### Learning Roadmap
+<img src="docs/images/roadmap.jpg" alt="Learning Roadmap" width="800"/>
+
+### Weekly Planner
+<img src="docs/images/planner.jpg" alt="Weekly Planner" width="800"/>
 
 </div>
 
@@ -105,31 +131,24 @@ It helps you keep projects organized, track bugs and notes, log study sessions, 
 ```text
 Ayda-Dev-Hub-v2/
 ├── backend/
-│   ├── routes/               # API endpoints
+│   ├── routes/
 │   │   └── projects.py
-│   ├── repositories/         # Data access layer
+│   ├── repositories/
 │   │   └── project_repository.py
-│   ├── app.py                # Application entry point
-│   ├── database.py           # SQLite connection & migrations
+│   ├── app.py
+│   ├── database.py
 │   └── __init__.py
 ├── frontend/
 │   ├── css/
-│   │   ├── style.css
-│   │   ├── components.css
-│   │   └── wellpath-theme.css
 │   ├── js/
-│   │   ├── projects.js
-│   │   └── script.js
 │   └── index.html
 ├── docs/
-│   ├── images/               # Screenshots & assets
+│   ├── images/
 │   └── ARCHITECTURE.md
 ├── tests/
-│   └── test_projects_api.py
 ├── .github/workflows/ci.yml
 ├── requirements.txt
 ├── requirements-dev.txt
-├── .env.example
 ├── SECURITY.md
 └── README.md
 ```
@@ -180,15 +199,6 @@ Open **[http://127.0.0.1:5000](http://127.0.0.1:5000)** in your browser.
 > The Flask server serves both the frontend and the API.  
 > Opening `index.html` directly via `file://` is **not** supported.
 
-The SQLite database (`devhub.db`) is created automatically in the project root.  
-To use a custom path:
-
-```powershell
-# PowerShell example
-$env:DEVHUB_DATABASE = "C:\path\to\devhub.db"
-python -m backend.app
-```
-
 ---
 
 ## API Reference
@@ -219,8 +229,6 @@ python -m backend.app
 }
 ```
 
-The API validates required fields, allowed categories/statuses, string lengths, and progress range (0–100). All database queries use parameterized statements.
-
 ---
 
 ## Keyboard Shortcuts
@@ -242,8 +250,6 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -v
 ```
 
-The GitHub Actions CI pipeline runs the full test suite on **Python 3.10 – 3.13** and also checks the JavaScript files.
-
 ---
 
 ## Security & Privacy
@@ -253,7 +259,6 @@ The GitHub Actions CI pipeline runs the full test suite on **Python 3.10 – 3.1
 - Do **not** expose the development server to the public internet
 - Input validation + parameterized SQL + request size limits
 - Database file and environment files are excluded from Git
-- Browser-local data never leaves your machine
 
 See [SECURITY.md](SECURITY.md) for full details.
 
@@ -270,13 +275,6 @@ See [SECURITY.md](SECURITY.md) for full details.
 | Planned     | Authentication & multi-device sync         |
 | Planned     | Server-side notes & bug storage           |
 | Planned     | Production deployment guide               |
-
----
-
-## Contributing
-
-Contributions, issues and feature requests are welcome!  
-Feel free to check the [issues page](https://github.com/aydafateh/Ayda-Dev-Hub-v2/issues).
 
 ---
 
